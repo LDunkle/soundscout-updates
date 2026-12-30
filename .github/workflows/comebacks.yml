@@ -1,0 +1,23 @@
+# Lives in the public repo soundscout-updates as .github/workflows/comebacks.yml, with build.py in a "comebacks" folder.
+# GitHub turns scheduled jobs off in a public repo after 60 days with no activity in it. build.py rewrites the
+# file at least once a week, and that commit counts as activity, so the job stays on.
+name: Announced release dates
+on:
+  schedule:
+    - cron: "17 9 * * *"   # once a day, off the hour
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: comebacks
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 comebacks/build.py .
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add comebacks.json matches.json
+          git diff --cached --quiet || (git commit -m "Announced release dates" && git push)
