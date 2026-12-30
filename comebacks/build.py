@@ -40,7 +40,13 @@ def get(url, tries=5):
 
 def wiki(host, **p):
     p.update(format="json", formatversion="2", maxlag="5")
-    return get(f"https://{host}/w/api.php?" + urllib.parse.urlencode(p))
+    # A busy server answers with an error in place of the page (maxlag, rate limit): wait and ask again.
+    for wait in (5, 15, 30, 60, 120, None):
+        d = get(f"https://{host}/w/api.php?" + urllib.parse.urlencode(p))
+        if "error" not in d: return d
+        print(f"{host} said {d['error'].get('code')}" + (f", waiting {wait} s" if wait else ""), file=sys.stderr)
+        if wait is None: raise RuntimeError(f"{host}: {d['error'].get('code')}")
+        time.sleep(wait)
 
 
 def wikitext(title):
