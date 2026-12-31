@@ -1,15 +1,7 @@
 {
-"updated": "2026-12-30",
+"updated": "2026-12-31",
 "source": "English Wikipedia (text under CC BY-SA 4.0) and Wikidata (CC0)",
 "items": [
-{
-"artist": "Man with a Mission",
-"artistID": 424817976,
-"title": "The Circus",
-"date": "2026-12-23",
-"precision": "day",
-"page": "List of 2026 albums (July–December)"
-},
 {
 "artist": "Doja Cat",
 "artistID": 830588310,
@@ -305,6 +297,14 @@
 "date": "2027-01-22",
 "precision": "day",
 "page": "List of 2027 albums"
+},
+{
+"artist": "Jaehyun",
+"artistID": 1316867454,
+"title": "미정",
+"date": "2027-01-25",
+"precision": "day",
+"page": "ko:재현 (1997년)"
 },
 {
 "artist": "Andy Burrows",
